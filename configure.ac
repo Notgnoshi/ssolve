@@ -20,5 +20,6 @@ AC_COMPILE_IFELSE(
      AC_MSG_ERROR([-std=c23 support is required])]
 )
 LT_INIT
+AC_CONFIG_LINKS([GNUmakefile:compdb.mk])
 AC_CONFIG_FILES(Makefile)
 AC_OUTPUT

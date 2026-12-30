@@ -1,3 +1,4 @@
+CLEANFILES := compile_commands.json
 lib_LTLIBRARIES = libssolve.la
 libssolve_la_SOURCES = \
 	src/check.c include/ssolve/check.h \

@@ -26,11 +26,11 @@ jobs:
                   mkdir build/
                   cd build/
                   ../configure
-                  bear -- make
+                  make
             - name: Test
               run: |
                   cd build/
-                  bear --append -- make check VERBOSE=1 AM_COLOR_TESTS=always
+                  make check VERBOSE=1 AM_COLOR_TESTS=always
             - name: Lint
               run: |
                   cd build/
