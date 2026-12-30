@@ -19,6 +19,9 @@ AC_COMPILE_IFELSE(
     [AC_MSG_RESULT([no])
      AC_MSG_ERROR([-std=c23 support is required])]
 )
+
+m4_include([pedantry.ac])
+
 LT_INIT
 AC_CONFIG_LINKS([GNUmakefile:compdb.mk])
 AC_CONFIG_FILES(Makefile)

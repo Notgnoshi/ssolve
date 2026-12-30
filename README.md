@@ -12,6 +12,9 @@ cd build/
 make
 ```
 
+There is an `--enable-pedantry` flag you can pass to `configure` to opt-in to extra pedantic
+compiler warnings.
+
 To run the test suite, run
 
 ```sh

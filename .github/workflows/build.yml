@@ -10,6 +10,7 @@ jobs:
                   sudo apt update
                   sudo apt install --no-install-recommends -y \
                     autoconf \
+                    autoconf-archive \
                     autotools-dev \
                     bear \
                     build-essential \
@@ -25,7 +26,7 @@ jobs:
                   autoreconf --install
                   mkdir build/
                   cd build/
-                  ../configure
+                  ../configure --enable-pedantry
                   make
             - name: Test
               run: |

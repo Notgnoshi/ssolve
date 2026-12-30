@@ -3,7 +3,7 @@
 * [x] Clean up repository root
 * [x] Upgrade to C23
 * [x] clangd on tests/stub.c fails; switch to compile_commands.json over .clangd
-* [ ] Opt-in developer profile to apply pedantic set of warnings
+* [x] Opt-in developer profile to apply pedantic set of warnings
 * [ ] Fuzzer?
 * [ ] Move -D flags to config.h.in (also update .clangd flags)
 * [ ] Build with both GCC and Clang in CI

@@ -5,7 +5,8 @@ libssolve_la_SOURCES = \
 	src/parse.c include/ssolve/parse.h \
 	src/puzzle.c include/ssolve/puzzle.h
 
-AM_CFLAGS = -I$(srcdir)/include
+AM_CPPFLAGS = -I$(srcdir)/include
+AM_CFLAGS = $(WARN_CFLAGS)
 
 bin_PROGRAMS = ssolve
 ssolve_SOURCES = main.c
