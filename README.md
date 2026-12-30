@@ -23,6 +23,13 @@ make check
 
 Use `git clean -f -X -d` to clean up after in-tree builds.
 
+There are scripts to run `clang-tidy` and `clang-format` on the project:
+
+```sh
+./tools/clang-tidy.sh -p build/
+./tools/clang-format.sh
+```
+
 ## How to run
 
 The `ssolve` program takes a plaintext Sudoku file as an input. The file is a grid of single-digit

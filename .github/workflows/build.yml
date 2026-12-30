@@ -22,10 +22,11 @@ jobs:
                     clang-format \
                     clang-tidy \
                     ;
-            - uses: actions/checkout@v4
-            - uses: DoozyX/clang-format-lint-action@v0.17
-              with:
-                  clangFormatVersion: 17
+            - uses: actions/checkout@v7
+            - name: Format
+              run: |
+                  tools/clang-format.sh
+                  git diff --exit-code
             - name: Build
               run: |
                   autoreconf --install
@@ -39,8 +40,4 @@ jobs:
                   make check VERBOSE=1 AM_COLOR_TESTS=always
             - name: Lint
               run: |
-                  cd build/
-                  # For whatever reason, clang-tidy fails if you explicitly pass -p ./build/, but
-                  # works, if it discovers the compile_commands.json itself. So we need to run it
-                  # from within the build directory.
-                  ../check-clang-tidy.sh
+                  ./tools/clang-tidy.sh -p build/
