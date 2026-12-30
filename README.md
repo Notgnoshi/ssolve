@@ -1,6 +1,6 @@
 # ssolve
 
-A `-std=c11` sudoku solver to learn autotools
+An ISO C23 sudoku solver used to learn autotools
 
 ## How to build
 

@@ -1,4 +1,5 @@
 CompileFlags:
     Add:
-        - -std=c11
+        - -xc
+        - -std=c23
         - -Iinclude
