@@ -1,5 +1,6 @@
 AC_PREREQ([2.71])
 AC_INIT([ssolve],[0.1])
+AC_CONFIG_AUX_DIR([build-aux])
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 LT_INIT
 # Not portable, but all the stackoverflow links I found didn't work

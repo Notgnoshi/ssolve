@@ -1,6 +1,7 @@
 # Ignore the binary, not include/ssolve/
 /ssolve
 build/
+build-aux/
 *.plist
 data/grid/
 data/line/
