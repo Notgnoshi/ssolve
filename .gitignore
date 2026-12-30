@@ -1,4 +1,5 @@
-ssolve
+# Ignore the binary, not include/ssolve/
+/ssolve
 build/
 *.plist
 data/grid/
