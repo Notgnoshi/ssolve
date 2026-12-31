@@ -13,19 +13,20 @@ if [[ ! -f "$EXPECTED_RESULTS_FILE" ]]; then
     echo "'$EXPECTED_RESULTS_FILE' does not exists" >&2
     exit 1
 fi
+EXPECTED_STATUS=0
+EXPECTED_STATUS_FILE="${INPUT_FILE%.*}.status"
+if [[ -f "$EXPECTED_STATUS_FILE" ]]; then
+    EXPECTED_STATUS="$(<"$EXPECTED_STATUS_FILE")"
+fi
 ACTUAL_RESULTS_FILE="${INPUT_FILE%.*}.actual"
 CLI_ARGS_FILE="${INPUT_FILE%.*}.args"
 
 if [[ -f "$CLI_ARGS_FILE" ]]; then
     mapfile -t <"$CLI_ARGS_FILE"
-else
-    echo "" | mapfile -t
 fi
 
-if ! ./ssolve --color always "${MAPFILE[@]}" "$INPUT_FILE" &>"$ACTUAL_RESULTS_FILE"; then
-    # Not an error, maybe the test is expected to have a non-zero status
-    echo "'ssolve' exited with non-zero status with test case '$INPUT_FILE'" >&2
-fi
+ACTUAL_STATUS=0
+./ssolve --color always "${MAPFILE[@]}" "$INPUT_FILE" &>"$ACTUAL_RESULTS_FILE" || ACTUAL_STATUS=$?
 
 ssolve_cdiff() {
     # Use delta, if it's installed, because it give better diffs
@@ -37,3 +38,7 @@ ssolve_cdiff() {
 }
 
 ssolve_cdiff "$EXPECTED_RESULTS_FILE" "$ACTUAL_RESULTS_FILE"
+if [[ "$ACTUAL_STATUS" -ne "$EXPECTED_STATUS" ]]; then
+    echo "'ssolve' exited with status $ACTUAL_STATUS but test expected status $EXPECTED_STATUS" >&2
+    exit 1
+fi
