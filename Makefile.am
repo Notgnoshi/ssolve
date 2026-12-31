@@ -1,4 +1,3 @@
-CLEANFILES := compile_commands.json
 lib_LTLIBRARIES = libssolve.la
 libssolve_la_SOURCES = \
 	src/check.c include/ssolve/check.h \
@@ -16,8 +15,7 @@ check_PROGRAMS = tests/test-stub
 tests_test_stub_SOURCES = tests/stub.c
 tests_test_stub_LDADD = libssolve.la
 
-TESTS = \
-	tests/test-stub \
+TXT_TESTS = \
 	tests/cases/check-empty.txt \
 	tests/cases/check-easy1.txt \
 	tests/cases/check-easy1-with-violation.txt \
@@ -27,8 +25,12 @@ TESTS = \
 	tests/cases/incomplete-row1.txt \
 	tests/cases/incomplete-row2.txt
 
+TESTS = tests/test-stub $(TXT_TESTS)
+
+EXTRA_DIST = tests/runner.sh $(wildcard $(srcdir)/tests/cases/*)
 TEST_EXTENSIONS = .txt
 TXT_LOG_COMPILER = $(srcdir)/tests/runner.sh
+CLEANFILES := compile_commands.json $(TXT_TESTS:.txt=.actual)
 
 data/grid/%.txt: data/grid.tar.gz
 	tar --directory data/ -xzvf data/grid.tar.gz

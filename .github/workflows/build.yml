@@ -38,6 +38,7 @@ jobs:
               run: |
                   cd build/
                   make check VERBOSE=1 AM_COLOR_TESTS=always
+                  make distcheck DISCHECK_CONFIGURE_FLAGS="${{ matrix.cc }} --enable-pedantry" VERBOSE=1 AM_COLOR_TESTS=always
             - name: Lint
               run: |
                   ./tools/clang-tidy.sh -p build/
