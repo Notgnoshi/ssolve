@@ -27,7 +27,7 @@ TXT_TESTS = \
 
 TESTS = tests/test-stub $(TXT_TESTS)
 
-EXTRA_DIST = tests/runner.sh $(wildcard $(srcdir)/tests/cases/*)
+EXTRA_DIST = LICENSE tests/runner.sh $(wildcard $(srcdir)/tests/cases/*)
 TEST_EXTENSIONS = .txt
 TXT_LOG_COMPILER = $(srcdir)/tests/runner.sh
 CLEANFILES := compile_commands.json $(TXT_TESTS:.txt=.actual)

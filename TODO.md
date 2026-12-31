@@ -7,7 +7,7 @@
 * [x] Move -D flags to config.h.in (also update .clangd flags)
 * [x] Build with both GCC and Clang in CI
 * [x] Fix clang-tidy lints and configs (main.c, warnings, C++ rules)
-* [ ] runner.sh ignores ssolve exit status
+* [x] runner.sh ignores ssolve exit status
 * [ ] Sanitizers
 * [x] tests/stub.c does not link libssolve (i.e., the public library has no unit tests)
 * [ ] Refactor public libssolve library with a stable ABI I can develop behind (ssolve_verbose_g is
