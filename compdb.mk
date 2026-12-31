@@ -9,4 +9,7 @@ endif
 # Fall back on the pattern rule as a default if bear is not installed
 %: force
 	@$(MAKE) -f Makefile $@
+
+# Don't recurse and rebuild the GNUmakefile wrapper on each invocation
+GNUmakefile: ;
 force: ;
