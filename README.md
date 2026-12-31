@@ -1,6 +1,6 @@
 # ssolve
 
-A `-std=c11` sudoku solver to learn autotools
+An ISO C23 sudoku solver used to learn autotools
 
 ## How to build
 
@@ -12,6 +12,9 @@ cd build/
 make
 ```
 
+There is an `--enable-pedantry` flag you can pass to `configure` to opt-in to extra pedantic
+compiler warnings.
+
 To run the test suite, run
 
 ```sh
@@ -19,6 +22,13 @@ make check
 ```
 
 Use `git clean -f -X -d` to clean up after in-tree builds.
+
+There are scripts to run `clang-tidy` and `clang-format` on the project:
+
+```sh
+./tools/clang-tidy.sh -p build/
+./tools/clang-format.sh
+```
 
 ## How to run
 

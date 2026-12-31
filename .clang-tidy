@@ -1,32 +1,44 @@
 ---
+HeaderFilterRegex: '(include/ssolve|src)/[^/]*\.h$'
 Checks: >
     bugprone-*,
+    cert-*,
+    -cert-err33-c,
     clang-analyzer-*,
+    -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+    concurrency-*,
     cppcoreguidelines-*,
+    -cppcoreguidelines-macro-to-enum,
+    misc-*,
     modernize-*,
+    -modernize-macro-to-enum,
     performance-*,
+    portability-*,
+    -portability-avoid-pragma-once,
     readability-*,
+    -readability-simplify-boolean-expr,
 CheckOptions:
-    - {key: readability-identifier-naming.NamespaceCase,           value: lower_case}
-    - {key: readability-identifier-naming.ClassCase,               value: CamelCase}
-    - {key: readability-identifier-naming.StructCase,              value: CamelCase}
+    - {key: concurrency-mt-unsafe.FunctionSet,                     value: posix}
+    - {key: misc-include-cleaner.IgnoreHeaders,                    value: 'getopt.h;bits/getopt.*'}
+    - {key: readability-identifier-naming.StructCase,              value: lower_case}
+    - {key: readability-identifier-naming.StructPrefix,            value: ssolve_}
+    - {key: readability-identifier-naming.StructSuffix,            value: _t}
+    - {key: readability-identifier-naming.UnionCase,               value: lower_case}
+    - {key: readability-identifier-naming.UnionPrefix,             value: ssolve_}
+    - {key: readability-identifier-naming.UnionSuffix,             value: _t}
     - {key: readability-identifier-naming.EnumCase,                value: lower_case}
+    - {key: readability-identifier-naming.EnumPrefix,              value: ssolve_}
     - {key: readability-identifier-naming.EnumSuffix,              value: _t}
+    - {key: readability-identifier-naming.TypedefCase,             value: lower_case}
+    - {key: readability-identifier-naming.TypedefPrefix,           value: ssolve_}
+    - {key: readability-identifier-naming.TypedefSuffix,           value: _t}
     - {key: readability-identifier-naming.EnumConstantCase,        value: UPPER_CASE}
-    - {key: readability-identifier-naming.ScopedEnumConstantCase,  value: UPPER_CASE}
-    - {key: readability-identifier-naming.StaticConstantCase,      value: UPPER_CASE}
+    - {key: readability-identifier-naming.EnumConstantPrefix,      value: SSOLVE_}
     - {key: readability-identifier-naming.GlobalConstantCase,      value: UPPER_CASE}
-    - {key: readability-identifier-naming.ConstexprConstantCase,   value: lower_case}
     - {key: readability-identifier-naming.LocalConstantCase,       value: lower_case}
     - {key: readability-identifier-naming.ConstantMemberCase,      value: lower_case}
-    # - {key: readability-identifier-naming.MemberPrefix,            value: m_}
-    # Setting these prefixes doesn't appear to override MemberPrefix, even though they're more specific.
-    - {key: readability-identifier-naming.PublicMemberPrefix,      value: ''}
-    - {key: readability-identifier-naming.ConstantMemberPrefix,    value: ''}
     - {key: readability-identifier-naming.MacroDefinitionCase,     value: UPPER_CASE}
     - {key: readability-identifier-naming.MacroDefinitionPrefix,   value: SSOLVE_}
     - {key: readability-identifier-naming.VariableCase,            value: lower_case}
     - {key: readability-identifier-naming.FunctionCase,            value: lower_case}
-    - {key: readability-identifier-naming.TemplateParameterCase,   value: CamelCase}
-    - {key: readability-identifier-naming.TemplateParameterSuffix, value: _t}
 ...

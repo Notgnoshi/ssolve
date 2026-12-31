@@ -1,5 +1,7 @@
-ssolve
+# Ignore the binary, not include/ssolve/
+/ssolve
 build/
+build-aux/
 *.plist
 data/grid/
 data/line/
@@ -29,6 +31,7 @@ autom4te.cache
 /config.cache
 /config.guess
 /config.h.in
+/config.h.in~
 /config.log
 /config.status
 /config.sub

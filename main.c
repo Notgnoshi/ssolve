@@ -1,3 +1,5 @@
+#include <config.h>
+
 #include "ssolve/check.h"
 #include "ssolve/parse.h"
 #include "ssolve/puzzle.h"
@@ -9,7 +11,7 @@
 #include <string.h>
 #include <unistd.h>
 
-typedef enum ssolve_operation_t
+typedef enum ssolve_operation_t : int
 {
     SSOLVE_OP_SOLVE = 0,  // default
     SSOLVE_OP_CHECK,
@@ -23,7 +25,7 @@ typedef struct ssolve_cli_args_t
     const char* puzzle;
 } ssolve_cli_args_t;
 
-void ssolve_usage(void)
+static void ssolve_usage()
 {
     printf("Solve sudoku puzzles\n");
     printf("Usage: ssolve [--help] [--verbose] [PUZZLE]\n");
@@ -33,6 +35,7 @@ void ssolve_usage(void)
     printf("\n");
     printf("Options:\n");
     printf("\t--help, -h     Show this help and exit\n");
+    printf("\t--version      Print ssolve version\n");
     printf("\t--verbose, -v  Increase output verbosity (on stderr)\n");
     printf("\t--format, -f   The input file format. One of 'grid', or 'line'\n");
     printf("\t--check, -c    Instead of solving, check the validity of the given puzzle\n");
@@ -41,24 +44,25 @@ void ssolve_usage(void)
     // TODO: Add --generate?
 }
 
-ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
+static ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
 {
     ssolve_cli_args_t args = {0};
 
     struct option options[] = {
-        {"help", no_argument, NULL, 'h'},
-        {"verbose", no_argument, NULL, 'v'},
-        {"format", required_argument, NULL, 'f'},
-        {"check", no_argument, NULL, 'c'},
-        {"color", required_argument, NULL, 'C'},
-        {NULL, 0, NULL, 0},
+        {"help", no_argument, nullptr, 'h'},
+        {"verbose", no_argument, nullptr, 'v'},
+        {"version", no_argument, nullptr, 'V'},
+        {"format", required_argument, nullptr, 'f'},
+        {"check", no_argument, nullptr, 'c'},
+        {"color", required_argument, nullptr, 'C'},
+        {nullptr, 0, nullptr, 0},
     };
 
     while (true)
     {
         int option_index = 0;
 
-        int retval = getopt_long(argc, argv, "hvf:cC:", options, &option_index);
+        int retval = getopt_long(argc, argv, "hvVf:cC:", options, &option_index);
         if (retval == -1)
         {
             break;
@@ -69,10 +73,12 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
         case 'h':
             ssolve_usage();
             exit(EXIT_SUCCESS);
-            break;
         case 'v':
             ssolve_verbose_g = true;
             break;
+        case 'V':
+            printf("%s\n", PACKAGE_STRING);
+            exit(EXIT_SUCCESS);
         case 'f':
             if (strcmp(optarg, "grid") == 0)
             {
@@ -107,11 +113,9 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
             break;
         case '?':
             exit(EXIT_FAILURE);
-            break;
         default:
             fprintf(stderr, "Unhandled argument: '%s'\n", argv[optind - 1]);
             exit(EXIT_FAILURE);
-            break;
         }
     }
 
@@ -141,7 +145,7 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
     const ssolve_cli_args_t args = ssolve_parse_args(argc, argv);
-    FILE* file = NULL;
+    FILE* file = nullptr;
     if (args.puzzle == NULL || (args.puzzle[0] == '-' && args.puzzle[1] == '\0'))
     {
         file = stdin;
@@ -172,7 +176,7 @@ int main(int argc, char* argv[])
                 fprintf(stderr, "Failed to parse any puzzles\n");
                 exit(EXIT_FAILURE);
             }
-            exit(EXIT_SUCCESS);
+            break;
         }
 
         switch (args.op)
@@ -199,6 +203,9 @@ int main(int argc, char* argv[])
             case SSOLVE_CHECK_INVALID:
                 fprintf(stdout, "Puzzle is invalid:\n");
                 break;
+            default:
+                fprintf(stderr, "Unsupported result: %d\n", result);
+                exit(EXIT_FAILURE);
             }
             break;
         }

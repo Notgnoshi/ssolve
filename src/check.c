@@ -2,6 +2,9 @@
 
 #include "ssolve/puzzle.h"
 
+#include <stdint.h>
+#include <stdio.h>
+
 // NOLINTNEXTLINE(readability-function-cognitive-complexity, bugprone-easily-swappable-parameters)
 ssolve_check_result_t ssolve_check_puzzle(ssolve_puzzle_t puzzle, ssolve_puzzle_t color_hints)
 {

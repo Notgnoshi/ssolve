@@ -2,11 +2,12 @@
 
 #include "ssolve/puzzle.h"
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-void ssolve_strip_trailing_whitespace(char* buffer, int buf_size)
+static void ssolve_strip_trailing_whitespace(char* buffer, int buf_size)
 {
     int len = 0;
     for (; len < buf_size && buffer[len] != '\0'; ++len)
@@ -25,7 +26,7 @@ void ssolve_strip_trailing_whitespace(char* buffer, int buf_size)
     }
 }
 
-bool ssolve_grid_format_valid(const char* buffer, int buf_size)
+static bool ssolve_grid_format_valid(const char* buffer, int buf_size)
 {
     int valid_chars = 0;
     for (int i = 0; i < buf_size && buffer[i] != '\0'; i++)
@@ -39,7 +40,7 @@ bool ssolve_grid_format_valid(const char* buffer, int buf_size)
     return valid_chars == chars_per_row;
 }
 
-bool ssolve_parse_line(int* row, char* buffer, int buf_size, ssolve_puzzle_t puzzle)
+static bool ssolve_parse_line(int* row, char* buffer, int buf_size, ssolve_puzzle_t puzzle)
 {
     if (ssolve_grid_format_valid(buffer, buf_size) == false)
     {
@@ -56,7 +57,7 @@ bool ssolve_parse_line(int* row, char* buffer, int buf_size, ssolve_puzzle_t puz
 
         if (buffer[i] >= '0' && buffer[i] <= '9')
         {
-            const uint8_t value = buffer[i] - '0';
+            const uint8_t value = (uint8_t)(buffer[i] - '0');
             puzzle[*row][col++] = value;
         } else
         {
@@ -72,11 +73,11 @@ bool ssolve_parse_line(int* row, char* buffer, int buf_size, ssolve_puzzle_t puz
     return false;
 }
 
-bool ssolve_parse_grid_puzzle(FILE* file, ssolve_puzzle_t puzzle)
+static bool ssolve_parse_grid_puzzle(FILE* file, ssolve_puzzle_t puzzle)
 {
     int row = 0;
 
-    const int buf_size = 255;
+    constexpr int buf_size = 255;
     char buffer[buf_size];
     while (row < SSOLVE_GRID_SIZE)
     {
@@ -97,7 +98,7 @@ bool ssolve_parse_grid_puzzle(FILE* file, ssolve_puzzle_t puzzle)
     return true;
 }
 
-bool ssolve_line_format_valid(const char* buffer, int buf_size)
+static bool ssolve_line_format_valid(const char* buffer, int buf_size)
 {
     const int expected_len = 81;
     int len = 0;
@@ -112,7 +113,7 @@ bool ssolve_line_format_valid(const char* buffer, int buf_size)
     return len == expected_len;
 }
 
-bool ssolve_parse_line_whole(char* buffer, int buf_size, ssolve_puzzle_t puzzle)
+static bool ssolve_parse_line_whole(char* buffer, int buf_size, ssolve_puzzle_t puzzle)
 {
     // Guarantees buffer starts with 81 valid characters
     if (ssolve_line_format_valid(buffer, buf_size) == false)
@@ -130,7 +131,7 @@ bool ssolve_parse_line_whole(char* buffer, int buf_size, ssolve_puzzle_t puzzle)
         {
             if (buffer[i] >= '0' && buffer[i] <= '9')
             {
-                const uint8_t value = buffer[i] - '0';
+                const uint8_t value = (uint8_t)(buffer[i] - '0');
                 puzzle[row][col] = value;
             } else
             {
@@ -143,9 +144,9 @@ bool ssolve_parse_line_whole(char* buffer, int buf_size, ssolve_puzzle_t puzzle)
     return true;
 }
 
-bool ssolve_parse_line_puzzle(FILE* file, ssolve_puzzle_t puzzle)
+static bool ssolve_parse_line_puzzle(FILE* file, ssolve_puzzle_t puzzle)
 {
-    const int buf_size = 255;
+    constexpr int buf_size = 255;
     char buffer[buf_size];
     bool success = false;
 
