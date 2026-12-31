@@ -6,8 +6,8 @@
 * [x] Opt-in developer profile to apply pedantic set of warnings
 * [ ] Fuzzer?
 * [ ] Move -D flags to config.h.in (also update .clangd flags)
-* [ ] Build with both GCC and Clang in CI
-* [ ] Fix clang-tidy lints and configs (main.c, warnings, C++ rules)
+* [x] Build with both GCC and Clang in CI
+* [x] Fix clang-tidy lints and configs (main.c, warnings, C++ rules)
 * [ ] runner.sh ignores ssolve exit status
 * [ ] Sanitizers
 * [ ] tests/stub.c does not link libssolve (i.e., the public library has no unit tests)
