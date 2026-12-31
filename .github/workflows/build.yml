@@ -20,8 +20,8 @@ jobs:
                     build-essential \
                     clang \
                     clang-format \
-                    clang-tidy \
                     ;
+                  pipx install clang-tidy
             - uses: actions/checkout@v7
             - name: Format
               run: |
