@@ -3,7 +3,8 @@
 AC_PREREQ([2.72])
 AC_INIT([ssolve],[0.1])
 AC_CONFIG_AUX_DIR([build-aux])
-AM_INIT_AUTOMAKE([foreign subdir-objects])
+AC_CONFIG_HEADERS([config.h])
+AM_INIT_AUTOMAKE([foreign subdir-objects no-define])
 AC_LANG([C])
 AC_PROG_CC
 

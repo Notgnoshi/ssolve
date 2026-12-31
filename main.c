@@ -1,3 +1,5 @@
+#include <config.h>
+
 #include "ssolve/check.h"
 #include "ssolve/parse.h"
 #include "ssolve/puzzle.h"
@@ -33,6 +35,7 @@ void ssolve_usage(void)
     printf("\n");
     printf("Options:\n");
     printf("\t--help, -h     Show this help and exit\n");
+    printf("\t--version      Print ssolve version\n");
     printf("\t--verbose, -v  Increase output verbosity (on stderr)\n");
     printf("\t--format, -f   The input file format. One of 'grid', or 'line'\n");
     printf("\t--check, -c    Instead of solving, check the validity of the given puzzle\n");
@@ -48,6 +51,7 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
     struct option options[] = {
         {"help", no_argument, NULL, 'h'},
         {"verbose", no_argument, NULL, 'v'},
+        {"version", no_argument, NULL, 'V'},
         {"format", required_argument, NULL, 'f'},
         {"check", no_argument, NULL, 'c'},
         {"color", required_argument, NULL, 'C'},
@@ -58,7 +62,7 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
     {
         int option_index = 0;
 
-        int retval = getopt_long(argc, argv, "hvf:cC:", options, &option_index);
+        int retval = getopt_long(argc, argv, "hvVf:cC:", options, &option_index);
         if (retval == -1)
         {
             break;
@@ -72,6 +76,10 @@ ssolve_cli_args_t ssolve_parse_args(int argc, char* argv[])
             break;
         case 'v':
             ssolve_verbose_g = true;
+            break;
+        case 'V':
+            printf("%s\n", PACKAGE_STRING);
+            exit(EXIT_SUCCESS);
             break;
         case 'f':
             if (strcmp(optarg, "grid") == 0)
