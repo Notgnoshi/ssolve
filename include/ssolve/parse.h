@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-// The grid file format is a table of single-digit numbers, with non-digit numbers ignored.
+// The grid file format is a table of single-digit numbers, with non-digit characters ignored.
 // Zeros or periods represent blanks cells.
 //
 //     0 1 2 | 3 4 5 | 6 7 8
@@ -22,7 +22,7 @@
 // The line file format is a single line of 81 characters. Zeros or periods represent blank cells.
 //
 //    .5..83.17...1..4..3.4..56.8....3...9.9.8245....6....7...9....5...729..861.36.72.4
-typedef enum ssolve_file_format_t
+typedef enum ssolve_file_format_t : int
 {
     SSOLVE_FORMAT_GRID,
     SSOLVE_FORMAT_LINE,

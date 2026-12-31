@@ -1,21 +1,23 @@
 #include "ssolve/puzzle.h"
 
+#include <stdio.h>
+
 // NOLINTNEXTLINE(cppcoreguidelines-avoid-non-const-global-variables)
 bool ssolve_verbose_g = false;
 
-void ssolve_reset(FILE* file)
+static void ssolve_reset(FILE* file)
 {
     fprintf(file, "\033[0m");
 }
-void ssolve_green(FILE* file)
+static void ssolve_green(FILE* file)
 {
     fprintf(file, "\033[0;32m");
 }
-void ssolve_yellow(FILE* file)
+static void ssolve_yellow(FILE* file)
 {
     fprintf(file, "\033[0;33m");
 }
-void ssolve_red(FILE* file)
+static void ssolve_red(FILE* file)
 {
     fprintf(file, "\033[0;31m");
 }
@@ -52,12 +54,9 @@ void ssolve_fprint_puzzle(FILE* file,
                 ssolve_red(file);
             }
             fprintf(file, "%u", puzzle[row][col]);
-            if (col != SSOLVE_GRID_SIZE - 1)
+            if (col != SSOLVE_GRID_SIZE - 1 && color_hints[row][col] != SSOLVE_COLOR_INVALID)
             {
-                if (color_hints[row][col] != SSOLVE_COLOR_INVALID)
-                {
-                    fprintf(file, " ");
-                }
+                fprintf(file, " ");
             }
             if (color_hints[row][col] == SSOLVE_COLOR_INVALID)
             {

@@ -14,6 +14,7 @@ ssolve_LDADD = libssolve.la
 
 check_PROGRAMS = tests/test-stub
 tests_test_stub_SOURCES = tests/stub.c
+tests_test_stub_LDADD = libssolve.la
 
 TESTS = \
 	tests/test-stub \

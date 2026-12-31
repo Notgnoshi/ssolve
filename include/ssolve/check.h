@@ -1,7 +1,7 @@
 #pragma once
 #include "puzzle.h"
 
-typedef enum ssolve_check_result_t
+typedef enum ssolve_check_result_t : int
 {
     SSOLVE_CHECK_UNSOLVED,
     SSOLVE_CHECK_SOLVED,
