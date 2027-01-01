@@ -1,5 +1,6 @@
 ---
 HeaderFilterRegex: '(include/ssolve|src)/[^/]*\.h$'
+ExtraArgsBefore: ['-Wno-unknown-warning-option']
 Checks: >
     bugprone-*,
     cert-*,
